@@ -1,60 +1,7 @@
 # Task Tracker
 
-A full-stack task management app built with the MERN stack.
+A simple task management app where you can create, update, and delete tasks. Each task has a title, description, priority level, status, and a due date. You can filter tasks by status or priority and sort them however you need. If a task is past its due date and still not done, it gets highlighted automatically. There's a small stats bar at the top that shows how many tasks are in each state at any point.
 
-## Project Structure
+The frontend talks to a REST API built with Express, which connects to a MongoDB Atlas database. Everything updates on the page without any refresh. Toast notifications show up whenever you create, update, or delete something so you always know the action went through.
 
-```
-QuickHyre_Assignment/
-├── backend/      # Node.js + Express + MongoDB
-└── frontend/     # React + Vite
-```
-
-## Setup
-
-### Backend
-
-```bash
-cd backend
-# Create .env and fill in your MongoDB Atlas URI
-cp .env .env.local
-npm run dev
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm run dev
-```
-
-## Environment Variables
-
-### backend/.env
-```
-PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/tasktracker?retryWrites=true&w=majority
-```
-
-### frontend/.env
-```
-VITE_API_URL=http://localhost:5000/api
-```
-
-> Replace `VITE_API_URL` with your Render backend URL before deploying the frontend.
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/tasks | Get all tasks (supports ?status, ?priority, ?sortBy, ?order) |
-| POST | /api/tasks | Create a task |
-| PUT | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
-
-## Deployment
-
-- **Backend** → [Render](https://render.com) (Web Service, root dir: `backend`)
-- **Frontend** → [Render](https://render.com) (Static Site, root dir: `frontend`, build: `npm run build`, publish: `dist`)
-
-After deploying backend, update `VITE_API_URL` in frontend `.env` to the Render backend URL and redeploy frontend.
+Both the frontend and backend are deployed separately on Render.
